@@ -27,7 +27,8 @@ Verify the tools on your PATH with `ruby --version`, `shellcheck --version`,
   local `lib/` (for example `src/gource_combinator/lib/gource_combinator.rb`).
   - Ruby entry points: `src/github-stats/stats.rb`,
     `src/gource_combinator/combine.rb`, `src/gmail/import.rb`,
-    `src/music/love_importer.rb`, `src/photos/dater.rb`.
+    `src/music/love_importer.rb`, `src/photos/dater.rb`,
+    `src/media_compressor/compress.rb`.
   - Bash entry points: `src/fader/fader.sh`,
     `src/gource_combinator/combine.sh`,
     `src/gource_combinator/commit_counter.sh`, `src/photos/reduce.sh`.

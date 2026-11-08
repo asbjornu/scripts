@@ -16,6 +16,7 @@ real photos, music libraries, contacts or accounts without explicit approval.
 
 | Script | Needs | Side effects / safe checks |
 | --- | --- | --- |
+| `media_compressor/compress.rb` | `ffmpeg`, `ffprobe`, `sips`, `exiftool`, `trash` (macOS `/usr/bin/trash` fallback) | Dry-run by default; `--apply` replaces media files, moves originals and replaced outputs to the macOS Trash, creates private `.mc-*` temporary/recovery files, and optionally writes a JSON `--report`. Run only against throwaway directories; specs use fake tools. |
 | `fader/fader.sh` | `ffmpeg`, `ffprobe`, `bc` | Writes `<input>.mp4` or `<input>_<w>x<h>.mp4` beside the input; run on a temp copy. Specs use fake tools. |
 | `photos/reduce.sh` | `gifsicle`, GNU `grep` (`-P`) | Copies input to output, then deletes every other frame from output; test with temp GIFs. |
 | `photos/dater.rb` | `touch` | Rewrites directory and file timestamps under the given path; only run on a disposable copy. Specs cover args only. |

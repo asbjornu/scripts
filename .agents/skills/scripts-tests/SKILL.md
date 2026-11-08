@@ -63,7 +63,7 @@ have no CI coverage beyond the `:macos`-tagged RSpec specs.
 
 - `shellcheck`: 0 findings for every `.sh` file.
 - `bats test`: 14/14 tests pass (`test/fader.bats` 8/8, `test/run.bats` 6/6).
-- `test/run`: all 8 per-script RSpec suites pass.
+- `test/run`: all 9 per-script RSpec suites pass.
 - `rubocop`: 0 offenses.
 - `git diff --check`: clean.
 
@@ -80,7 +80,10 @@ RuboCop may differ, so a green local run is not proof of CI compatibility.
   model behavior (`music`, `photos`), GitHub/Gmail/Gource clients with WebMock
   stubs (`github-stats`, `gmail`, `gource_combinator`), and the fader script.
   `address-book` and `finder` specs are tagged `:macos`, compile the
-  AppleScript with `osacompile`, and check source content.
+  AppleScript with `osacompile`, and check source content. The
+  `media_compressor` specs use fake `ffmpeg`, `ffprobe`, `sips`, `exiftool`
+  and `trash` commands; real media encoding and interactive cancellation
+  (Ctrl+C, TERM, HUP) remain untested.
 - There are no integration tests for live network calls, real
   `ffmpeg`/`ffprobe`/`gifsicle`/`gource` runs, or Music/Photos/Finder
   automation. Report those changes as unverified unless you ran them

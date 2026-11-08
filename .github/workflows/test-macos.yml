@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'src/address-book/**'
+      - 'src/media_compressor/**'
       - 'src/finder/**'
   pull_request:
     paths:
       - 'src/address-book/**'
+      - 'src/media_compressor/**'
       - 'src/finder/**'
 
 concurrency:
