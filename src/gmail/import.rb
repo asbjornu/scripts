@@ -99,13 +99,15 @@ module Gmail
 end
 
 # TODO: Select arguments based on user input.
-importer = Gmail::Importer.new(
-  '/folder/containing/mime/files/to/import',
-  'example@gmail.com',
-  '/home/example/.gcloud/client_secret_1234.apps.googleusercontent.com.json',
-  '/home/example/.gcloud/tokens.yaml'
-)
+if $PROGRAM_NAME == __FILE__
+  importer = Gmail::Importer.new(
+    '/folder/containing/mime/files/to/import',
+    'example@gmail.com',
+    '/home/example/.gcloud/client_secret_1234.apps.googleusercontent.com.json',
+    '/home/example/.gcloud/tokens.yaml'
+  )
 
-# importer.list_labels
+  # importer.list_labels
 
-importer.import!
+  importer.import!
+end
