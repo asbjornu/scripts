@@ -1,7 +1,7 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.9.2)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     base64 (0.3.0)
     declarative (0.0.20)
@@ -22,13 +22,13 @@ GEM
       multi_json (~> 1.21, >= 1.21.2)
       representable (~> 3.3, >= 3.3.1)
       retriable (>= 3.1, < 5.0)
-    google-apis-gmail_v1 (0.54.0)
+    google-apis-gmail_v1 (0.55.0)
       google-apis-core (>= 0.15.0, < 2.a)
-    google-cloud-env (2.4.1)
+    google-cloud-env (2.4.3)
       base64 (~> 0.2)
       faraday (>= 1.0, < 3.a)
     google-logging-utils (0.2.2)
-    googleauth (1.17.7)
+    googleauth (1.17.10)
       faraday (>= 1.0, < 3.a)
       google-cloud-env (~> 2.2)
       google-logging-utils (~> 0.1)
@@ -36,8 +36,8 @@ GEM
       os (>= 0.9, < 2.0)
       pstore (~> 0.1)
       signet (>= 0.16, < 2.a)
-    json (3.1.0)
-    jwt (3.3.0)
+    json (3.2.0)
+    jwt (3.4.0)
       base64
     logger (1.7.0)
     mini_mime (1.1.5)
@@ -49,16 +49,16 @@ GEM
       timeout
     os (1.1.4)
     pstore (0.3.0)
-    public_suffix (7.0.5)
-    representable (3.3.1)
+    public_suffix (7.1.0)
+    representable (3.4.0)
       declarative (< 0.1.0)
       trailblazer-option (>= 0.1.1, < 0.2.0)
       uber (< 0.2.0)
     retriable (4.2.0)
-    signet (0.22.2)
+    signet (0.22.3)
       addressable (~> 2.8)
       faraday (>= 0.17.5, < 3.a)
-      jwt (>= 1.5, < 4.0)
+      jwt (>= 2.2.2, < 4.0)
     timeout (0.6.1)
     trailblazer-option (0.1.2)
     uber (0.1.0)
@@ -69,7 +69,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  google-apis-gmail_v1 (~> 0.54)
+  google-apis-gmail_v1 (~> 0.55)
 
 BUNDLED WITH
    2.4.1
