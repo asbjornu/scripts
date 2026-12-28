@@ -4,3 +4,8 @@ AllCops:
   # The scripts target macOS system Ruby 2.7; lint for that syntax even
   # though CI runs RuboCop on a newer Ruby.
   TargetRubyVersion: 2.7
+
+# RSpec example groups are naturally longer than production methods.
+Metrics/BlockLength:
+  Exclude:
+    - 'src/*/spec/**/*.rb'

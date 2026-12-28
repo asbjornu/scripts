@@ -1,0 +1,29 @@
+name: test-macos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/address-book/**'
+      - 'src/finder/**'
+  pull_request:
+    paths:
+      - 'src/address-book/**'
+      - 'src/finder/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  script-tests-macos:
+    name: script tests (macos-latest)
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3
+          bundler: 2.4.1
+      - name: Run macOS script tests
+        run: test/run --macos

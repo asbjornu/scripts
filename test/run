@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+#
+# Runs the RSpec suite for every src/<script>/spec directory.
+#
+# Each script owns its Gemfile and Gemfile.lock, so the locked dependency
+# versions (including Dependabot updates) are what the suite exercises.
+#
+# Usage:
+#   test/run          Run every per-script suite.
+#   test/run --macos  Run only suites tagged with RSpec metadata :macos.
+
+set -o nounset
+set -o pipefail
+
+macos_only=false
+if [[ "${1:-}" == "--macos" ]]; then
+  macos_only=true
+elif [[ $# -gt 0 ]]; then
+  echo "Usage: $0 [--macos]" >&2
+  exit 2
+fi
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${root}" || exit 1
+
+bundle_version="2.4.1"
+if ! gem list --local bundler -i -v "${bundle_version}" >/dev/null 2>&1; then
+  gem install bundler -v "${bundle_version}" --no-document
+fi
+
+failures=0
+suites=0
+
+run_suite() {
+  local suite_dir="$1"
+  shift
+
+  echo
+  echo "==> ${suite_dir}"
+  if (cd "${suite_dir}" && bundle "_${bundle_version}_" install --quiet && bundle "_${bundle_version}_" exec rspec "$@"); then
+    echo "    passed"
+  else
+    echo "    FAILED"
+    failures=$((failures + 1))
+  fi
+}
+
+for spec_dir in src/*/spec; do
+  [[ -d "${spec_dir}" ]] || continue
+  if [[ "${macos_only}" == true ]] && ! grep -rq ':macos' "${spec_dir}"; then
+    continue
+  fi
+  suite_dir="${spec_dir%/spec}"
+  suites=$((suites + 1))
+
+  if [[ "${macos_only}" == true ]]; then
+    run_suite "${suite_dir}" --tag macos
+  else
+    run_suite "${suite_dir}"
+  fi
+done
+
+if [[ "${suites}" -eq 0 ]]; then
+  if [[ "${macos_only}" == true ]]; then
+    echo 'No macOS-tagged RSpec suites found.'
+    exit 0
+  fi
+  echo 'No per-script RSpec suites found.' >&2
+  exit 1
+fi
+
+echo
+if [[ "${failures}" -ne 0 ]]; then
+  echo "${failures} of ${suites} suites failed."
+  exit 1
+fi
+
+echo "All ${suites} suites passed."
