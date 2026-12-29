@@ -55,6 +55,10 @@ Load the relevant skill before working in its area:
   accepted baseline and coverage limits.
 - `rubocop-cleanup` — house rules for fixing RuboCop offenses in `src/**/*.rb`
   without raising limits.
+- `script-authoring` — layout, CLI, dependency and test conventions for adding
+  or changing a script under `src/`.
+- `manual-verification` — per-script external tools, credentials and side
+  effects for safe manual smoke testing.
 - `rewrite-history` — squash a branch's commits into minimal logical commits.
 
 ## Worktrees and branches
@@ -121,6 +125,16 @@ Detailed, load-on-demand. See the `scripts-tests` skill
 prerequisites, the accepted baseline, and the limits of the test coverage.
 `bats` needs the CI helper libraries in `test/test_helper/`; the skill shows
 how to install them locally without committing them.
+
+## Manual runs
+
+The automated suites stub or skip external tools, network calls and user data.
+Before running a script manually, read the `manual-verification` skill: several
+scripts mutate files, timestamps, Apple Music or external accounts, and
+`gource_combinator` writes `tmp/`, `combo.log` and `combo.csv` into the current
+directory. Use temporary directories and throwaway data, and never point
+destructive operations at real files, libraries or accounts without explicit
+approval.
 
 ## Before finishing
 
