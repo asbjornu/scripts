@@ -3,6 +3,7 @@ GEM
   specs:
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
+    base64 (0.3.0)
     bigdecimal (4.1.4)
     crack (1.0.1)
       bigdecimal
@@ -59,6 +60,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
+  base64
   netrc (>= 0.11)
   octokit (~> 10)
   rspec (~> 3.13)
