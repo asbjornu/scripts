@@ -4,7 +4,7 @@ GEM
     base64 (0.3.0)
     diff-lcs (1.6.2)
     docopt (0.6.1)
-    plist (3.5.0)
+    plist (3.7.3)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
