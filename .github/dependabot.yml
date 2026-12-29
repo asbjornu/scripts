@@ -24,6 +24,30 @@ updates:
     interval: daily
     time: "03:00"
     timezone: Europe/Oslo
+- package-ecosystem: bundler
+  directory: /src/address-book
+  schedule:
+    interval: daily
+    time: "03:00"
+    timezone: Europe/Oslo
+- package-ecosystem: bundler
+  directory: /src/fader
+  schedule:
+    interval: daily
+    time: "03:00"
+    timezone: Europe/Oslo
+- package-ecosystem: bundler
+  directory: /src/finder
+  schedule:
+    interval: daily
+    time: "03:00"
+    timezone: Europe/Oslo
+- package-ecosystem: bundler
+  directory: /src/music
+  schedule:
+    interval: daily
+    time: "03:00"
+    timezone: Europe/Oslo
 - package-ecosystem: github-actions
   directory: /
   schedule:
