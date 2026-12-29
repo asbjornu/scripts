@@ -15,7 +15,8 @@ compatibility: opencode
   script that needs it, and run `bundle install` / `bundle exec` there.
 - **Use `require_relative` for local modules.** The Ruby scripts are CLI entry
   points that load their own `lib/`; do not turn them into gems.
-- **Keep `rubocop` clean** (no new offenses). Fix cops instead of adding
+- **Keep `rubocop` clean** (no new offenses); see the `rubocop-cleanup` skill
+  for refactoring rules and Metrics/* guidance. Fix cops instead of adding
   inline disables; if a rule genuinely cannot apply, configure it in
   `.rubocop.yml`/`.rubocop_todo.yml` with a short reason.
 - **Bash:** keep `#!/usr/bin/env bash`, `set -o errexit`, quote variables
