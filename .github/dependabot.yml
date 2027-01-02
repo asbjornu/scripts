@@ -48,6 +48,12 @@ updates:
     interval: daily
     time: "03:00"
     timezone: Europe/Oslo
+- package-ecosystem: bundler
+  directory: /src/media_compressor
+  schedule:
+    interval: daily
+    time: "03:00"
+    timezone: Europe/Oslo
 - package-ecosystem: github-actions
   directory: /
   schedule:
